@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TimeWise Tracker Dashboard</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <!-- Firebase config -->
+  <script src="firebase-config.js"></script>
+  <!-- Custom JS -->
+  <script src="dashboard.js" defer></script>
+</head>
+<body class="bg-slate-50 flex h-screen overflow-hidden font-sans">
+
+  <!-- Sidebar -->
+  <aside class="w-full md:w-72 bg-white border-r border-slate-200 p-6 flex flex-col justify-between shadow-lg">
+    <div>
+      <h2 class="text-2xl font-bold text-indigo-600 mb-8">TimeWise</h2>
+
+      <div class="mb-6">
+        <label class="text-xs font-bold text-slate-400 uppercase">Select Date</label>
+        <input type="date" id="date-picker" class="w-full mt-2 p-3 border border-slate-300 rounded-lg outline-none focus:ring-2 ring-indigo-500">
+      </div>
+
+      <div class="bg-indigo-50 p-4 rounded-xl border border-indigo-100">
+        <p class="text-xs text-indigo-500 font-bold uppercase">Time Remaining</p>
+        <p id="remaining-time-text" class="text-3xl font-bold text-indigo-700">1440m</p>
+      </div>
+    </div>
+
+    <button id="logout-btn" class="text-red-500 font-bold hover:underline mt-6">Sign Out</button>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-8 overflow-y-auto relative">
+
+    <!-- Header -->
+    <header class="flex justify-between items-center mb-6">
+      <h1 class="text-3xl font-bold text-slate-800">Daily Log</h1>
+      <button id="analyze-btn" disabled class="bg-indigo-600 text-white px-6 py-2 rounded-lg shadow disabled:opacity-50 hover:bg-indigo-700 transition">
+        Analyse Day 📊
+      </button>
+    </header>
+
+      <div class="w-full bg-slate-200 h-6 rounded-full mb-6 relative">
+      <div id="progress-bar" class="h-full w-0 transition-all duration-500 flex"></div>
+    </div>
+
+ 
+    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 mb-6 grid grid-cols-1 md:grid-cols-12 gap-4">
+      <input type="text" id="act-name" placeholder="Activity Name" class="p-3 border rounded-lg md:col-span-5 focus:ring-2 ring-indigo-500 outline-none">
+      
+      <select id="act-category" class="p-3 border rounded-lg md:col-span-3 bg-white focus:ring-2 ring-indigo-500 outline-none">
+        <option value="Work">💼 Work</option>
+        <option value="Study">📚 Study</option>
+        <option value="Sleep">😴 Sleep</option>
+        <option value="Entertainment">🎮 Fun</option>
+        <option value="Exercise">💪 Exercise</option>
+        <option value="Other">📝 Other</option>
+      </select>
+      
+      <input type="number" id="act-duration" placeholder="Mins" class="p-3 border rounded-lg md:col-span-2 focus:ring-2 ring-indigo-500 outline-none">
+      
+      <button id="add-btn" class="md:col-span-2 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-700 transition">
+        Add +
+      </button>
+    </div>
+
+
+    <div id="list-view" class="space-y-3 mb-20"></div>
+
+   
+    <div id="no-data-msg" class="hidden text-center py-20">
+      <div class="text-6xl mb-4 grayscale opacity-30">📅</div>
+      <h3 class="text-xl font-bold text-slate-500">No logs for this day</h3>
+      <p class="text-slate-400">Start logging your activities above.</p>
+    </div>
+
+    <!-- Analytics Modal -->
+    <div id="analytics-view" class="hidden fixed inset-0 bg-white z-50 p-8 overflow-y-auto animate-fade-in">
+      <div class="max-w-4xl mx-auto">
+        <button id="close-analytics" class="mb-6 text-indigo-600 font-bold hover:underline">← Back to Logging</button>
+        <h2 class="text-3xl font-bold mb-6">Daily Breakdown</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="bg-slate-50 p-6 rounded-xl flex justify-center">
+            <canvas id="myChart" class="max-w-xs w-full"></canvas>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg mb-4">Summary</h3>
+            <ul id="stats-list" class="space-y-2 text-slate-600"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+</body>
+</html>
